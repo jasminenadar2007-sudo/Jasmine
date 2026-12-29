@@ -13,7 +13,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Replace your hardcoded strings with these variables:
 JOBLIB_PATH = os.path.join(BASE_DIR, "models", "iris_model.joblib")
-PICKLE_PATH = os.path.join(BASE_DIR, "models", "iris_model.pkl")
+PICKLE_PATH = os.path.join(BASE_DIR, "models", "iris_model.pickle")
 INFO_PATH = os.path.join(BASE_DIR, "models", "model_info.json")
 RANGES_PATH = os.path.join(BASE_DIR, "models", "feature_ranges.json")
 DATA_PATH = os.path.join(BASE_DIR, "Iris_Data.csv")
