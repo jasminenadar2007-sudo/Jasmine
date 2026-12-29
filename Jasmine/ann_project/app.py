@@ -45,20 +45,24 @@ if st.button("Predict Churn", type="primary"):
 
     expected_features = getattr(scaler, "n_features_in_", 12)
 
-    if expected_features == 12:
-        # Standard ColumnTransformer with OneHotEncoder() (France, Germany, Spain)
-        geo_france = 1 if geography == "France" else 0
-        geo_germany = 1 if geography == "Germany" else 0
-        geo_spain = 1 if geography == "Spain" else 0
+    if expected_features == 10:
+        geo_map = {"France": 0, "Germany": 1, "Spain": 2}
+        geo_encoded = geo_map[geography]
+
         raw_features = np.array([[
-            geo_france, geo_germany, geo_spain,
-            credit_score, gender_encoded, age, tenure,
-            balance, num_of_products, cr_card_encoded,
-            active_encoded, estimated_salary
+        credit_score,
+        geo_encoded,
+        gender_encoded,
+        age,
+        tenure,
+        balance,
+        num_of_products,
+        card_encoded,
+        active_encoded,
+        estimated_salary
         ]])
     else:
-        # OneHotEncoder(drop='first') (Germany, Spain)
-        geo_germany = 1 if geography == "Germany" else 0
+        # OneHotEncoder(drop='first') (Germany, Spain)        geo_germany = 1 if geography == "Germany" else 0
         geo_spain = 1 if geography == "Spain" else 0
         raw_features = np.array([[
             geo_germany, geo_spain,
