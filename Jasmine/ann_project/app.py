@@ -57,7 +57,7 @@ if st.button("Predict Churn", type="primary"):
         tenure,
         balance,
         num_of_products,
-        card_encoded,
+        cr_card_encoded,
         active_encoded,
         estimated_salary
         ]])
