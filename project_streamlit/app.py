@@ -68,9 +68,9 @@ def load_model(format_type='joblib'):
     """Load the model from the specified format"""
     try:
         if format_type == 'joblib':
-            model = joblib.load('models/iris_model.joblib')
+            model = joblib.load(JOBLIB_PATH)
         elif format_type == 'pickle':
-            with open('models/iris_model.pickle', 'rb') as f:
+            with open(PICKLE_PATH, 'rb') as f:
                 model = pickle.load(f)
         return model
     except Exception as e:
@@ -81,7 +81,7 @@ def load_model(format_type='joblib'):
 def load_model_info():
     """Load model metadata"""
     try:
-        with open('models/model_info.json', 'r') as f:
+        with open(INFO_PATH, 'r') as f:
             return json.load(f)
     except Exception as e:
         st.error(f"Error loading model info: {e}")
@@ -91,7 +91,7 @@ def load_model_info():
 def load_feature_ranges():
     """Load feature ranges for sliders"""
     try:
-        with open('models/feature_ranges.json', 'r') as f:
+        with open(RANGES_PATH, 'r') as f:
             return json.load(f)
     except:
         return {
