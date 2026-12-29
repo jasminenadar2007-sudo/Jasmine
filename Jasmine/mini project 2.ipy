@@ -1,0 +1,431 @@
+tasks = []
+expenses = []
+habits = []
+
+
+
+
+def add_task():
+    task = input("Enter your task: ")
+    priority = input("Enter priority of task: ")
+
+    tasks.append("task: " + task + ", priority: " + priority)
+    print("Task added successfully to the list")
+
+
+def view_tasks():
+    print("\nTasks List:")
+
+    if not tasks:
+        print("No tasks available")
+        return
+
+    for task in tasks:
+        print(task)
+
+
+def update_task():
+    task_to_update = input("Enter the task you want to update: ")
+
+    for i in range(len(tasks)):
+        if task_to_update in tasks[i]:
+            new_task = input("Enter the new task: ")
+            new_priority = input("Enter the new priority: ")
+
+            tasks[i] = "task: " + new_task + ", priority: " + new_priority
+            print("Task updated successfully")
+            return
+
+    print("Task not found")
+
+
+def delete_task():
+    task_to_delete = input("Enter the task you want to delete: ")
+
+    for i in range(len(tasks)):
+        if task_to_delete in tasks[i]:
+            del tasks[i]
+            print("Task deleted successfully")
+            return
+
+    print("Task not found")
+
+
+def complete_task():
+    task_to_complete = input("Enter the task you want to mark as complete: ")
+
+    for i in range(len(tasks)):
+        if task_to_complete in tasks[i]:
+
+            if "(completed)" in tasks[i]:
+                print("Task is already completed")
+                return
+
+            tasks[i] += " (completed)"
+            print("Task marked as complete")
+            return
+
+    print("Task not found")
+
+
+
+
+def add_expense():
+    expense = input("Enter your expense: ")
+
+    while True:
+        try:
+            amount = float(input("Enter the amount: "))
+            if amount < 0:
+                print("Amount cannot be negative")
+                continue
+            break
+        except ValueError:
+            print("Please enter a valid number")
+
+    category = input("Enter the category of your expense: ")
+
+    expenses.append(
+        "expense: " + expense +
+        ", amount: " + str(amount) +
+        ", category: " + category
+    )
+
+    print("Expense added successfully to the list")
+
+
+def display_total_expenses():
+    total = 0
+
+    for expense in expenses:
+        amount = float(expense.split(", amount: ")[1].split(",")[0])
+        total += amount
+
+    print("Total expenses: " + str(total))
+
+
+def highest_expense():
+    if not expenses:
+        print("No expenses available")
+        return
+
+    highest = -1
+    highest_expense = ""
+
+    for expense in expenses:
+        amount = float(expense.split(", amount: ")[1].split(",")[0])
+
+        if amount > highest:
+            highest = amount
+            highest_expense = expense
+
+    print("Highest expense: " + highest_expense)
+
+
+def lowest_expense():
+    if not expenses:
+        print("No expenses available")
+        return
+
+    lowest = float('inf')
+    lowest_expense = ""
+
+    for expense in expenses:
+        amount = float(expense.split(", amount: ")[1].split(",")[0])
+
+        if amount < lowest:
+            lowest = amount
+            lowest_expense = expense
+
+    print("Lowest expense: " + lowest_expense)
+
+
+def expense_analysis():
+    print("\nExpense Analysis:")
+    display_total_expenses()
+    highest_expense()
+    lowest_expense()
+
+
+# 3. HABIT MANAGEMENT
+
+def daily_habits():
+    habit = input("Enter your habit: ")
+
+    habits.append(habit)
+
+    print("Habit added successfully to the list")
+
+
+def complete_habit():
+    habit_to_complete = input("Enter the habit you want to mark as complete: ")
+
+    for i in range(len(habits)):
+        if habit_to_complete == habits[i]:
+
+            if "(completed)" in habits[i]:
+                print("Habit is already completed")
+                return
+
+            habits[i] += " (completed)"
+            print("Habit marked as complete")
+            return
+
+    print("Habit not found")
+
+
+def view_completed_habits():
+    print("\nCompleted Habits List:")
+
+    found = False
+
+    for habit in habits:
+        if "(completed)" in habit:
+            print(habit)
+            found = True
+
+    if not found:
+        print("No completed habits")
+
+
+def view_incomplete_habits():
+    print("\nIncomplete Habits List:")
+
+    found = False
+
+    for habit in habits:
+        if "(completed)" not in habit:
+            print(habit)
+            found = True
+
+    if not found:
+        print("No incomplete habits")
+
+
+def complete_percentage():
+    if len(habits) == 0:
+        print("No habits available")
+        return
+
+    completed = 0
+
+    for habit in habits:
+        if "(completed)" in habit:
+            completed += 1
+
+    percentage = (completed / len(habits)) * 100
+
+    print("Percentage of completed habits: " + str(percentage) + "%")
+
+
+def display_habit_completion_details():
+    completed = 0
+
+    for habit in habits:
+        if "(completed)" in habit:
+            completed += 1
+
+    print("Total habits: " + str(len(habits)))
+    print("Completed habits: " + str(completed))
+    print("Incomplete habits: " + str(len(habits) - completed))
+
+
+# 4. PRODUCTIVITY ANALYSIS
+
+def number_of_completed_tasks():
+    completed = 0
+
+    for task in tasks:
+        if "(completed)" in task:
+            completed += 1
+
+    print("Number of completed tasks: " + str(completed))
+
+
+def daily_productivity_percentage():
+    if len(tasks) == 0:
+        print("No tasks available")
+        return
+
+    completed_tasks = 0
+
+    for task in tasks:
+        if "(completed)" in task:
+            completed_tasks += 1
+
+    percentage = (completed_tasks / len(tasks)) * 100
+
+    print("Daily productivity percentage: " + str(percentage) + "%")
+
+
+def display_productivity_score():
+    if len(tasks) == 0:
+        print("No tasks available")
+        return
+
+    completed_tasks = 0
+
+    for task in tasks:
+        if "(completed)" in task:
+            completed_tasks += 1
+
+    percentage = (completed_tasks / len(tasks)) * 100
+
+    print("Daily productivity score: " + str(percentage) + "%")
+
+
+def productivity_status():
+    if len(tasks) == 0:
+        print("No tasks available")
+        return
+
+    completed_tasks = 0
+
+    for task in tasks:
+        if "(completed)" in task:
+            completed_tasks += 1
+
+    percentage = (completed_tasks / len(tasks)) * 100
+
+    if percentage >= 80:
+        print("Productivity status: Excellent")
+
+    elif percentage >= 60:
+        print("Productivity status: Good")
+
+    elif percentage >= 40:
+        print("Productivity status: Average")
+
+    else:
+        print("Productivity status: Poor")
+
+
+def display_daily_task_summary():
+    print("\nDaily Task Summary:")
+
+    print("Total tasks: " + str(len(tasks)))
+
+    completed_tasks = 0
+
+    for task in tasks:
+        if "(completed)" in task:
+            completed_tasks += 1
+
+    print("Completed tasks: " + str(completed_tasks))
+    print("Incomplete tasks: " + str(len(tasks) - completed_tasks))
+
+
+def productivity_analysis():
+    print("\nProductivity Analysis:")
+
+    daily_productivity_percentage()
+    display_productivity_score()
+    productivity_status()
+    number_of_completed_tasks()
+
+
+# 5. DAILY REPORT
+
+def daily_report():
+    print("\n========== DAILY REPORT ==========")
+
+    print("\nTASK DETAILS")
+    view_tasks()
+    display_daily_task_summary()
+
+    print("\nEXPENSE DETAILS")
+    display_total_expenses()
+    highest_expense()
+    lowest_expense()
+
+    print("\nHABIT DETAILS")
+    display_habit_completion_details()
+    complete_percentage()
+
+    print("\nPRODUCTIVITY DETAILS")
+    daily_productivity_percentage()
+    productivity_status()
+
+    print("==================================")
+
+
+# MAIN MENU
+
+while True:
+
+    print("\n===== SMART LIFE ASSISTANT =====")
+    print("1. Add Task")
+    print("2. View Tasks")
+    print("3. Update Task")
+    print("4. Delete Task")
+    print("5. Complete Task")
+    print("6. Add Expense")
+    print("7. Total Expense")
+    print("8. Expense Analysis")
+    print("9. Add Habit")
+    print("10. Complete Habit")
+    print("11. Habit Percentage")
+    print("12. Productivity Analysis")
+    print("13. Daily Report")
+    print("14. View Completed Habits")
+    print("15. View Incomplete Habits")
+    print("16. Exit")
+
+    try:
+        choice = int(input("Enter your choice: "))
+
+    except ValueError:
+        print("Please enter a valid menu number")
+        continue
+
+    if choice == 1:
+        add_task()
+
+    elif choice == 2:
+        view_tasks()
+
+    elif choice == 3:
+        update_task()
+
+    elif choice == 4:
+        delete_task()
+
+    elif choice == 5:
+        complete_task()
+
+    elif choice == 6:
+        add_expense()
+
+    elif choice == 7:
+        display_total_expenses()
+
+    elif choice == 8:
+        expense_analysis()
+
+    elif choice == 9:
+        daily_habits()
+
+    elif choice == 10:
+        complete_habit()
+
+    elif choice == 11:
+        complete_percentage()
+
+    elif choice == 12:
+        productivity_analysis()
+
+    elif choice == 13:
+        daily_report()
+
+    elif choice == 14:
+        view_completed_habits()
+
+    elif choice == 15:
+        view_incomplete_habits()
+
+    elif choice == 16:
+        print("Thank you for using Smart Life Assistant!")
+        break
+
+    else:
+        print("Invalid choice! Try again.")
